@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Internal team presentation and strategic analysis dashboard for approaching Indian philanthropists and tech leaders to fund the digitization and AI training corpus of 4 Crore pages of Sanskrit Granthas.">
+    <title>Sanskrit AI Project - Philanthropist Strategy Presentation</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Main Navigation Header -->
+        <header id="main-header">
+            <div class="logo-section">
+                <div class="logo-icon">🕉️</div>
+                <div class="brand-info">
+                    <h1>Samshodhanamandiram</h1>
+                    <p>Sanskrit AI Presentation Tool</p>
+                </div>
+            </div>
+            
+            <nav class="nav-controls">
+                <button class="btn-toggle active" data-view="dashboard" id="nav-btn-grid" aria-label="Switch to Grid Exploration Mode">
+                    <i data-lucide="grid" style="width: 16px; height: 16px;"></i> <span class="nav-btn-text">Contributor Grid</span>
+                </button>
+                <button class="btn-toggle" data-view="analytics" id="nav-btn-analytics" aria-label="Switch to Analytics & Sandbox Mode">
+                    <i data-lucide="bar-chart-3" style="width: 16px; height: 16px;"></i> <span class="nav-btn-text">Strategy Analytics</span>
+                </button>
+                <button class="btn-toggle" data-view="playbook" id="nav-btn-playbook" aria-label="Switch to Meeting Playbook Mode">
+                    <i data-lucide="book-open" style="width: 16px; height: 16px;"></i> <span class="nav-btn-text">Meeting Playbook</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main View Content Wrapper -->
+        <main class="view-wrapper">
+            
+            <!-- SECTION 2: Grid Exploration Mode -->
+            <section id="dashboard-view" class="view-section active">
+                <!-- Search & Filters Bar -->
+                <div class="dashboard-controls">
+                    <div class="search-box-container">
+                        <i data-lucide="search" class="search-icon" style="width: 18px; height: 18px;"></i>
+                        <input type="text" id="search-input" class="search-input" placeholder="Search giants by name, foundation, or strategy keypoint...">
+                    </div>
+                    
+                    <div class="filter-tabs" id="filter-tabs-container">
+                        <button class="filter-tab active" data-category="all">All Targets</button>
+                        <button class="filter-tab" data-category="Tech & AI Leaders">Tech & AI Leaders</button>
+                        <button class="filter-tab" data-category="Traditional & Culturally Deep">Culturally Deep</button>
+                        <button class="filter-tab" data-category="Mega Philanthropists & Heritage Patrons">Mega Philanthropists</button>
+                        <button class="filter-tab" data-category="Low Probability" style="border-left: 2px dashed rgba(255, 75, 75, 0.4);">Low Probability</button>
+                    </div>
+
+                    <div class="sort-container">
+                        <label for="sort-select" style="font-size: 0.8rem; color: var(--text-secondary);">Sort By:</label>
+                        <select id="sort-select" class="sort-select">
+                            <option value="worth-desc">Net Worth (High to Low)</option>
+                            <option value="worth-asc">Net Worth (Low to High)</option>
+                            <option value="spirit-desc">Spiritual Affinity (10-1)</option>
+                            <option value="prob-desc">Probability (High to Low)</option>
+                            <option value="name-asc">Name (A to Z)</option>
+                        </select>
+                    </div>
+
+                    <!-- Select All / Clear Controls -->
+                    <div class="selection-controls">
+                        <button id="btn-select-all" class="btn-select-all" onclick="selectAllVisible()">
+                            ✓ Select All
+                        </button>
+                        <button class="btn-clear-all" onclick="clearAllSelections()">
+                            ✕ Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pitch Angles Strategy Banner -->
+                <div class="strategy-banner">
+                    <div class="strategy-card academic">
+                        <span class="strategy-card-title academic">🎓 Academic</span>
+                        <span class="strategy-card-desc">India's first AI-ready Sanskrit manuscript intelligence layer</span>
+                    </div>
+                    <div class="strategy-card public-infra">
+                        <span class="strategy-card-title public-infra">🏛️ Public Infra</span>
+                        <span class="strategy-card-desc">A national knowledge asset for researchers, digital libraries &amp; universities</span>
+                    </div>
+                    <div class="strategy-card preservation">
+                        <span class="strategy-card-title preservation">📜 Preservation</span>
+                        <span class="strategy-card-desc">Prevent irreversible loss of fragile palm-leaf &amp; paper manuscripts</span>
+                    </div>
+                    <div class="strategy-card tech-lead">
+                        <span class="strategy-card-title tech-lead">⚙️ Tech Lead</span>
+                        <span class="strategy-card-desc">Build open OCR &amp; retrieval models for Indic scripts and manuscript hands</span>
+                    </div>
+                    <div class="strategy-card civilizational">
+                        <span class="strategy-card-title civilizational">🇮🇳 Civilizational</span>
+                        <span class="strategy-card-desc">Make India the global center for Sanskrit digital humanities</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic Grid Grid -->
+                <div class="contributors-grid" id="grid-content">
+                    <!-- Dynamic Profile Cards Inserted by app.js -->
+                </div>
+            </section>
+
+            <!-- SECTION 3: Analytics & Sandbox Simulator Mode -->
+            <section id="analytics-view" class="view-section">
+                <div class="analytics-dashboard">
+                    <!-- Left Charts Column -->
+                    <div class="analytics-left">
+                        <!-- KPI Row -->
+                        <div class="kpi-grid">
+                            <div class="kpi-card pages-kpi">
+                                <div class="kpi-lbl">Target Secured Funding</div>
+                                <div class="kpi-val" id="kpi-pages-count">₹0 Cr</div>
+                                <div class="kpi-sub" id="kpi-budget-count">Out of ₹400 Cr Goal</div>
+                            </div>
+                            <div class="kpi-card giants-kpi">
+                                <div class="kpi-lbl">Selected Targets</div>
+                                <div class="kpi-val" id="kpi-selected-count">0 Selected</div>
+                                <div class="kpi-sub" id="kpi-selected-sub">Click ○ on cards to select</div>
+                            </div>
+                            <div class="kpi-card worth-kpi">
+                                <div class="kpi-lbl">Total Capital Capacity</div>
+                                <div class="kpi-val">₹25+ Lakh Cr.</div>
+                                <div class="kpi-sub">Total wealth of candidates</div>
+                            </div>
+                        </div>
+
+                        <!-- Main Charts Grid -->
+                        <div class="chart-grid">
+                            <div class="chart-card wide-chart">
+                                <div class="chart-header">
+                                    <h3 class="chart-title">Net Worth Comparison (Top 10 Leaders)</h3>
+                                    <span style="font-size: 0.8rem; color: var(--text-secondary);">Figures in INR Thousand Crores</span>
+                                </div>
+                                <div class="chart-canvas-container">
+                                    <canvas id="networth-chart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3 class="chart-title">Alignment Matrix (Affinity vs Probability)</h3>
+                                    <span style="font-size: 0.8rem; color: var(--text-secondary);">Top Right is Optimal Target</span>
+                                </div>
+                                <div class="chart-canvas-container">
+                                    <canvas id="matrix-chart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3 class="chart-title">Sponsorship Target Coverage</h3>
+                                    <span style="font-size: 0.8rem; color: var(--text-secondary);">Interactive Sandbox Gauge</span>
+                                </div>
+                                <div class="chart-canvas-container">
+                                    <canvas id="goal-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Sandbox Calculator Column -->
+                    <div class="analytics-right">
+                        <div class="sandbox-card">
+                            <h3 style="color: var(--accent-gold); margin-bottom: 0.5rem; font-family:'Marcellus', serif;">Meeting Pitch Sandbox</h3>
+                            <p class="sandbox-instructions">
+                                Drag sliders to adjust how much funding you plan to secure from each giant during discussion. Watch the live goal coverage chart adapt instantly.
+                            </p>
+                            
+                            <!-- Sliders populated dynamically by app.js -->
+                            <div class="sandbox-sliders-container" id="sandbox-sliders"></div>
+                            
+                            <div class="sandbox-summary">
+                                <div>
+                                    <div class="sandbox-total-lbl">Total Funding Secured</div>
+                                    <div class="sandbox-total-val" id="sandbox-total-funding">₹0 Cr</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span class="badge" style="font-size: 0.9rem;" id="sandbox-total-pages">0 Pages Equivalent</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Meeting Playbook & Approach Strategy Guide -->
+            <section id="playbook-view" class="view-section">
+                <div class="playbook-dashboard">
+                    <!-- Left: Strategic Playbook by Category -->
+                    <div class="playbook-left">
+                        <div class="playbook-header-card">
+                            <h2 style="color: var(--accent-gold); margin-bottom: 0.5rem; font-family:'Marcellus', serif;">Meeting & Pitching Playbook</h2>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
+                                Golden rules and step-by-step methods for pitching the Sanskrit AI Project to India's top leaders.
+                            </p>
+                            
+                            <div class="playbook-rules-grid">
+                                <div class="rule-card">
+                                    <div class="rule-icon"><i data-lucide="check-circle" style="color: var(--color-success); width: 20px; height: 20px;"></i></div>
+                                    <div class="rule-text">
+                                        <h4>Rule 1: Know Your Target's Vibe</h4>
+                                        <p>Check if they are Tech-driven or Culturally deep. Match your language to their main interests.</p>
+                                    </div>
+                                </div>
+                                <div class="rule-card">
+                                    <div class="rule-icon"><i data-lucide="check-circle" style="color: var(--color-success); width: 20px; height: 20px;"></i></div>
+                                    <div class="rule-text">
+                                        <h4>Rule 2: Keep Tech Jargon Low</h4>
+                                        <p>Do not overuse terms like 'Neural Networks' or 'LLMs' unless speaking to tech founders. Keep it simple.</p>
+                                    </div>
+                                </div>
+                                <div class="rule-card">
+                                    <div class="rule-icon"><i data-lucide="check-circle" style="color: var(--color-success); width: 20px; height: 20px;"></i></div>
+                                    <div class="rule-text">
+                                        <h4>Rule 3: Show, Don't Just Tell</h4>
+                                        <p>Always open a tablet or laptop to show a live demo of the Sanskrit scanner and search tool.</p>
+                                    </div>
+                                </div>
+                                <div class="rule-card">
+                                    <div class="rule-icon"><i data-lucide="check-circle" style="color: var(--color-success); width: 20px; height: 20px;"></i></div>
+                                    <div class="rule-text">
+                                        <h4>Rule 4: State a Clear Ask</h4>
+                                        <p>Never leave the meeting without asking for a specific number of pages to sponsor and proposing a name for their hub.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Strategies -->
+                        <div class="category-playbooks">
+                            <div class="category-playbook-card tech-card">
+                                <h3><i data-lucide="cpu" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 8px; color: var(--color-tech);"></i> For Tech & AI Leaders</h3>
+                                <ul>
+                                    <li>Focus on <strong>data sovereignty</strong> and national digital assets.</li>
+                                    <li>Explain that Sanskrit's strict rules (Panini grammar) are perfect for machine learning.</li>
+                                    <li>Ask for compute resources (GPUs) or developer help rather than just cash.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="category-playbook-card cultural-card">
+                                <h3><i data-lucide="sparkles" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 8px; color: var(--color-spiritual);"></i> For Culturally Deep Targets</h3>
+                                <ul>
+                                    <li>Frame the work as <strong>Dharma Seva</strong> (cultural service) to save ancient wisdom.</li>
+                                    <li>Highlight that manuscripts are physically decaying and will be lost forever.</li>
+                                    <li>Offer to name archives or scanning hubs after their family deities or ancestors.</li>
+                                </ul>
+                            </div>
+
+                            <div class="category-playbook-card mega-card">
+                                <h3><i data-lucide="globe" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 8px; color: var(--accent-gold);"></i> For Mega Philanthropists</h3>
+                                <ul>
+                                    <li>Pitch the project as a <strong>global heritage public good</strong>.</li>
+                                    <li>Highlight the massive scale of 4 Crore pages and the national pride of the project.</li>
+                                    <li>Suggest partnerships with national educational policies and global universities.</li>
+                                </ul>
+                            </div>
+
+                            <div class="category-playbook-card infosys-card">
+                                <h3><i data-lucide="users" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 8px; color: var(--color-tech);"></i> Infosys Founders Consortium</h3>
+                                <ul>
+                                    <li><strong>The Shared Network:</strong> Sudha Murty, Nandan Nilekani, Kris Gopalakrishnan, and K. Dinesh maintain close cooperation.</li>
+                                    <li><strong>Leverage AI4Bharat:</strong> Pitch them collectively to fund a unified <strong>"Infosys Founders Sanskrit AI Hub"</strong> at IIT Madras or IISc.</li>
+                                    <li><strong>Joint Target Ask:</strong> Propose a combined <strong>₹15 Crore grant</strong> matching Nandan's tech base, Kris's computation, and Sudha's manuscript preservation.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Individual Target Selector & Interactive Steps -->
+                    <div class="playbook-right">
+                        <div class="interactive-playbook-card">
+                            <h3 style="color: var(--accent-gold); margin-bottom: 1rem; font-family:'Marcellus', serif;">Quick Target Playbook</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                                Select a target leader below to see their customized step-by-step meeting script.
+                            </p>
+                            
+                            <div class="selector-container" style="margin-bottom: 1.5rem;">
+                                <select id="playbook-target-select" class="sort-select" style="width: 100%; border-radius: 8px; padding: 0.7rem 1rem;">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+                            
+                            <div id="playbook-steps-display" class="playbook-steps-container">
+                                <!-- Steps populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Details Modal Backdrop & Card -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="modal-close" aria-label="Close details dialog">
+                <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+            </button>
+            <div id="modal-container">
+                <!-- Dynamic profile modal content inserted by app.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Script inclusion -->
+    <script src="app.js"></script>
+</body>
+</html>
